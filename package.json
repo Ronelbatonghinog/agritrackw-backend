@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "dev:vite": "vite",
-    "lint": "eslint app src/store",
+    "lint": "eslint app src",
     "preview": "vite preview"
   },
   "dependencies": {

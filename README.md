@@ -36,11 +36,12 @@ For the mock sign-in, enter any username with at least 3 characters and a passwo
 
 The admin Crops page also reads and displays a separate, read-only JSON Server snapshot from `db.json` to demonstrate mock API integration. This snapshot is intentionally labeled and is not the active Zustand management register.
 
-This is mock authentication and in-memory demo data, not production access control or persistent storage. Passwords are never stored; profile password changes and real payment/delivery are not available in this preview. Do not enter real credentials.
+The interactive workspaces use the in-memory Zustand demo store. The separate `/api/v1` endpoints below persist their own data to a local JSON file; they do not currently back the interactive screens. This is mock authentication, not production access control. Passwords are never stored; profile password changes and real payment/delivery are not available in this preview. Do not enter real credentials.
 
 ## Working backend
 
 The Next.js application includes a persistent JSON-backed API. Server data is stored at `data/agritrack.json`; mutations use atomic file replacement and are serialized within the running Next.js process.
+The API is an unauthenticated local demo endpoint; do not expose it with real or sensitive data.
 
 ```bash
 npm run dev
@@ -64,7 +65,7 @@ Session endpoints:
 - `POST|GET /api/auth/session`
 - `POST /api/auth/logout`
 
-The demo session uses an HTTP-only signed cookie. Sign-in does not verify or store a real password and is not production identity management.
+`GET /api/auth/session` reports whether the current browser has a demo role cookie. The cookie is HTTP-only but not signed, and sign-in accepts any valid demo username/password. This is not production identity management.
 
 The self-hosted Gloock display font is by The Gloock Project Authors and is licensed under the SIL Open Font License 1.1; see [`assets/fonts/OFL.txt`](./assets/fonts/OFL.txt).
 
